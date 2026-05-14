@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天気予報付きTODO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Decorative background blobs -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="blob blob-4"></span>
+  </div>
+
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <h1 class="app-title">✨ 天気予報付きTODO</h1>
+        <button class="location-btn" id="locationBtn">📍 現在地 ▾</button>
+      </div>
+
+      <!-- City search panel -->
+      <div class="location-panel" id="locationPanel">
+        <input type="text" id="cityInput" placeholder="🔍 都市名を検索（例: 東京、大阪、Sapporo）" autocomplete="off">
+        <div class="city-results" id="cityResults"></div>
+        <button class="geo-use-btn" id="useGeoBtn">📍 現在地を使用</button>
+      </div>
+
+      <div class="current-weather" id="currentWeather">
+        <div class="weather-loading">📍 位置情報を取得中...</div>
+      </div>
+    </header>
+
+    <!-- Weekly forecast -->
+    <section class="weekly-section" id="weeklySection">
+      <div class="weekly-header">
+        <h2>📅 1週間の天気予報</h2>
+        <span class="weekly-location" id="weeklyLocation"></span>
+      </div>
+      <div class="weekly-scroll" id="weeklyScroll"></div>
+    </section>
+
+    <main class="main">
+      <section class="add-section">
+        <button class="add-toggle-btn" id="toggleForm">＋ タスクを追加</button>
+
+        <div class="form-card" id="todoForm">
+          <h2>🌟 新しいタスク</h2>
+          <div class="form-group">
+            <input type="text" id="todoTitle" placeholder="タスク名 *" maxlength="100">
+          </div>
+          <div class="form-group">
+            <textarea id="todoDesc" placeholder="詳細（任意）" rows="3" maxlength="500"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="todoDueDate">期限日</label>
+              <input type="date" id="todoDueDate">
+            </div>
+            <div class="form-group">
+              <label for="todoPriority">優先度</label>
+              <select id="todoPriority">
+                <option value="high">🔴 高</option>
+                <option value="medium" selected>🟡 中</option>
+                <option value="low">🟢 低</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-secondary" id="cancelForm">キャンセル</button>
+            <button class="btn-primary" id="saveTodo">追加する ✨</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="active">未完了</button>
+        <button class="filter-btn" data-filter="completed">完了済み</button>
+      </div>
+
+      <section class="todo-list" id="todoList">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🌈</div>
+          <p>タスクがありません</p>
+          <p class="empty-sub">「＋ タスクを追加」からタスクを作成しましょう</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
